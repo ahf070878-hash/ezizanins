@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dynamic Architecture Default Theme */
+  --bg-main: #0B0F19; /* Deep Space Black */
+  --card-base: rgba(17, 24, 39, 0.7);
+  --accent-primary: #00F2FE; /* Electric Cyan */
+  --accent-secondary: #7000FF; /* Royal Purple */
+
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Font Scaling Options */
+  --text-hero-title: clamp(2.5rem, 5vw + 1rem, 5rem);
+  --text-hero-desc: clamp(1rem, 2vw + 0.5rem, 1.25rem);
+  --text-section-title: clamp(2rem, 3vw + 1rem, 3rem);
+  --text-body-base: 1rem;
+
+  --background: var(--bg-main);
+  --foreground: #ffffff;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--bg-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .glass-panel {
+    @apply bg-[var(--card-base)] backdrop-blur-xl border border-[rgba(255,255,255,0.1)];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)];
+  }
+}
