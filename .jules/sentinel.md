@@ -1,0 +1,4 @@
+## 2024-07-02 - Next.js Security Headers Missing
+**Vulnerability:** Next.js applications do not include security headers by default, leaving the application vulnerable to common attacks like Clickjacking, MIME-type sniffing, and some forms of XSS.
+**Learning:** Next.js requires explicit configuration in `next.config.mjs` to add security headers. The `Content-Security-Policy` header must be configured carefully to allow necessary inline scripts/eval (often used in dev mode or by libraries like framer-motion) and any external image domains (like images.unsplash.com) to avoid breaking changes.
+**Prevention:** Always include a comprehensive headers configuration in `next.config.mjs` when starting a new Next.js project. Ensure CSP rules are tested thoroughly to prevent blocking legitimate resources.
